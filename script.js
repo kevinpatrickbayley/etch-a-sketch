@@ -1,4 +1,4 @@
-let gridBlockAmount = 16;
+let gridBlockAmount = 900;
 
 const etchGrid = document.getElementById("etchGrid")
 
