@@ -6,6 +6,7 @@ function printGrid(){
     for(let i=0;i<gridBlockAmount;i++){
         const div = document.createElement("div");
         div.classList.add("etchGridBlock");
+        div.addEventListener('mouseenter', () => {div.style.backgroundColor = 'black';});
         etchGrid.appendChild(div);
     }
 }
