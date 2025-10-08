@@ -1,10 +1,14 @@
 .etchGrid {
     display: flex;
     flex-wrap: wrap;
+    width: 75%;
+    height: 500px;
 }
 
 .etchGridBlock {
     padding: 0px;
     margin: 0px;
     border: 2px solid black;
+    flex: 1 1 0;
+    width: 0;
 }
