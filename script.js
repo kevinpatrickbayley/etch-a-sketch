@@ -17,7 +17,9 @@ function printGrid(){
         div.classList.add("etchGridBlock");
         //gives each block the coloring ability with a ranom color
         const randomColor = getRandomHexColor();
-        div.addEventListener('mouseenter', () => {div.style.backgroundColor = randomColor;});
+        div.style.opacity = 0;
+        div.style.backgroundColor = randomColor;
+        div.addEventListener('mouseenter', () => {div.style.opacity += 10;});
         etchGrid.appendChild(div);
     }
 }
