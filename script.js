@@ -19,7 +19,11 @@ function printGrid(){
         const randomColor = getRandomHexColor();
         div.style.opacity = 0;
         div.style.backgroundColor = randomColor;
-        div.addEventListener('mouseenter', () => {div.style.opacity += 10;});
+        div.addEventListener('mouseenter', () => {
+            const current = parseFloat(getComputedStyle(div).opacity) || 0; 
+            const next = Math.min(current + 0.1, 1);                       
+            div.style.opacity = String(next);
+        });
         etchGrid.appendChild(div);
     }
 }
