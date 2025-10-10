@@ -17,6 +17,10 @@ function clearGrid(){
     for (const element of blocks){
         element.style.backgroundColor = 'transparent';
     }
+    gridBlockAmount = (window.prompt("How many number of squares do you want per side for the new grid?", "30")**2);
+    const grid = document.querySelector('.etchGrid'); 
+    grid.style.setProperty('--columns', Math.sqrt(gridBlockAmount));
+    printGrid();
 }
 
 document.addEventListener('DOMContentLoaded', printGrid);
