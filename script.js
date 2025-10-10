@@ -13,14 +13,16 @@ function printGrid(){
 }
 
 function clearGrid(){
-    const blocks = document.getElementsByClassName("etchGridBlock");
-    for (const element of blocks){
-        element.style.backgroundColor = 'transparent';
-    }
-    gridBlockAmount = (window.prompt("How many number of squares do you want per side for the new grid?", "30")**2);
-    const grid = document.querySelector('.etchGrid'); 
-    grid.style.setProperty('--columns', Math.sqrt(gridBlockAmount));
+    etchGrid.replaceChildren();
+    const perSide = Number(window.prompt(
+    "How many squares per side for the new grid?\n(Between 1 and 100)",
+    "30"
+    ));
+    if (!Number.isFinite(perSide) || perSide <= 0 || perSide > 100) return;
+    etchGrid.style.setProperty('--columns', perSide);
+    gridBlockAmount = perSide * perSide;
     printGrid();
+    
 }
 
 document.addEventListener('DOMContentLoaded', printGrid);
