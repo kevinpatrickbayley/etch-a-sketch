@@ -1,13 +1,23 @@
 let gridBlockAmount = 900;
+const etchGrid = document.getElementById("etchGrid");
+const resetButton = document.getElementById("resetButton");
 
-const etchGrid = document.getElementById("etchGrid")
+function getRandomHexColor(){
+    const randomColorNumber = Math.floor(Math.random() * 16777215);
+    let hexColor = randomColorNumber.toString(16);
+    while (hexColor.length < 6){
+        hexColor = "0" + hexColor
+    }
+    return "#" + hexColor;
+}
 
 function printGrid(){
     for(let i=0;i<gridBlockAmount;i++){
         const div = document.createElement("div");
         div.classList.add("etchGridBlock");
-        //gives each block the coloring ability
-        div.addEventListener('mouseenter', () => {div.style.backgroundColor = 'black';});
+        //gives each block the coloring ability with a ranom color
+        const randomColor = getRandomHexColor();
+        div.addEventListener('mouseenter', () => {div.style.backgroundColor = randomColor;});
         etchGrid.appendChild(div);
     }
 }
@@ -26,7 +36,5 @@ function clearGrid(){
 }
 
 document.addEventListener('DOMContentLoaded', printGrid);
-
-const resetButton = document.getElementById("resetButton");
 
 resetButton.addEventListener('click', clearGrid);
